@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int grades[][3] = {
+        {100, 100, 80},  // test
+        {92, 67, 84},    // labs
+        {87, 64, 72}     // assign
+    };
+
+    int rows = sizeof(grades) / sizeof(grades[0]);     // number of rows
+    int columns = sizeof(grades[0]) / sizeof(grades[0][0]); // number of columns
+
+    // Print full 2D array
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < columns; j++) {
+            cout << grades[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+
+    // Print first column sum
+    int c;
+    int sum = 0;
+    
+    for (int i = 0; i < rows; i++) {
+       // cout << grades[i][0] << endl;
+        c = grades[i][0];
+        sum +=c;}
+        
+        cout<< sum << endl;
+        
+        
+    
+
+    return 0;
+}
