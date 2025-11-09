@@ -1,0 +1,67 @@
+#include <iostream>
+#include <fstream>
+#include <vector>
+#include <sstream>
+#include <iomanip>
+using namespace std;
+
+
+
+int main(int argc, char** argv) {
+
+////////// DO NOT EDIT! //////////
+  string path = argv[1];        //
+//////////////////////////////////  
+  
+  //add code below this line
+
+try{ // errors
+  ifstream file; //reading file
+  string read; //variable to store lines
+  file.open(path); //open files
+  if (!file){ //if the file doesnt open
+    throw runtime_error("File failed to open."); //throw this error
+  }
+// code for grabbing file 
+
+vector < vector < double>> data; //creating dynamic array to hold numbers from file 
+
+while (getline(file, read)){   // grab line from file    
+  //cout << read << endl;  
+    stringstream ss(read); //creates a stream 
+    string num; //creating a variable for the each numbers 
+    vector<double> row; // creating a row 
+
+    while (getline(ss,num, ',')){// pulls individual numbers from line 
+     row.push_back(stod(num)); //convert number to double a store in row 
+    }
+
+  data.push_back(row); //add row to main array
+}
+
+  file.close();
+
+
+
+for(int j= 0; j<4; j++){ //for each column
+int sum = 0;
+    for (int i = 0; i < 3; i++){ //for each row in column
+      sum += data[i][j];
+    }
+    int avg = sum / 3;
+cout<< avg << " ";
+}
+
+
+
+
+}
+catch (exception& e){
+  cerr << e.what() << endl;
+}
+
+  //add code above this line
+  
+  return 0;
+  
+}
